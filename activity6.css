@@ -1,0 +1,298 @@
+/* --- Global Reset & Smooth Scrolling --- */
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #121212; 
+    color: #eeeeee;
+}
+
+/* --- Header Section --- */
+.header {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('header-bg.jpg') center/cover no-repeat; 
+    background-color: #000;
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+    border-bottom: 3px solid #d4af37;
+}
+
+.header h1 {
+    font-size: 3.5rem;
+    letter-spacing: 8px;
+    margin: 0;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.header p {
+    font-size: 1.2rem;
+    color: #d4af37;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+/* --- Navigation Bar --- */
+.navbar {
+    background: #1a1a1a;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.navbar a {
+    display: inline-block;
+    color: #fff;
+    padding: 20px 25px;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #d4af37;
+    background: #252525;
+}
+
+/* --- Main Container Blocks --- */
+.main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 60px 40px;
+    background: #ffffff; 
+    color: #333;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+h2 {
+    font-size: 2rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 50px;
+    position: relative;
+    color: #1a1a1a;
+}
+
+h2::after {
+    content: '';
+    width: 60px;
+    height: 3px;
+    background: #d4af37;
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* --- Product Table Section (Adjusted) --- */
+.product-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 20px;
+    table-layout: fixed; /* Ensures uniform column width */
+}
+
+.product-table img {
+    width: 100%;
+    height: 200px; /* Uniform height for all cars */
+    object-fit: cover; /* Prevents stretching */
+    border-radius: 8px 8px 0 0;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.product-table td:hover img {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 20px rgba(212, 175, 55, 0.3);
+}
+
+.product-info td {
+    padding: 20px;
+    text-align: center;
+    vertical-align: top;
+    background: #fdfdfd;
+    border-radius: 0 0 8px 8px;
+    border: 1px solid #eee;
+    border-top: none;
+}
+
+.product-info b {
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 5px;
+    color: #1a1a1a;
+}
+
+.btn-group {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* --- About Us Design (Small Fixed Size) --- */
+.about-content {
+    display: flex;
+    align-items: center; 
+    gap: 50px;
+    margin-top: 20px;
+}
+
+.about-image {
+    flex: 0 0 200px; 
+    max-width: 200px;
+    position: relative;
+    padding: 10px;
+}
+
+.about-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 2px solid #d4af37;
+    z-index: 0;
+}
+
+.about-image::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: 35px;
+    height: 35px;
+    border-top: 5px solid #d4af37;
+    border-left: 5px solid #d4af37;
+    z-index: 2;
+}
+
+.about-image img {
+    width: 100%;
+    height: 200px; 
+    object-fit: cover;
+    border-radius: 2px;
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text p {
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* --- Contact Us Section --- */
+.contact-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.contact-info, .contact-form {
+    flex: 1;
+    min-width: 300px;
+}
+
+.contact-form h3 {
+    margin-top: 0;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+}
+
+.location-map img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-top: 15px;
+}
+
+/* --- Forms & Buttons --- */
+.contact-form input, 
+.contact-form select, 
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fdfdfd;
+}
+
+.buy-btn, .submit-btn {
+    padding: 12px 20px;
+    text-decoration: none;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: bold;
+    border-radius: 4px;
+    display: inline-block;
+    transition: 0.3s;
+    cursor: pointer;
+    border: 1px solid #1a1a1a;
+}
+
+.buy-btn, .submit-btn {
+    background: #1a1a1a;
+    color: #d4af37;
+}
+
+.buy-btn:hover, .submit-btn:hover {
+    background: #d4af37;
+    color: black;
+}
+
+.inquire-btn {
+    border: 1px solid #999;
+    color: #666;
+    padding: 12px 20px;
+    text-decoration: none;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.inquire-btn:hover {
+    border-color: #1a1a1a;
+    color: #1a1a1a;
+}
+
+/* --- Footer Section --- */
+.footer {
+    text-align: center;
+    padding: 60px 20px;
+    background: #000;
+    color: #777;
+    font-size: 13px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .product-table tr { display: block; }
+    .product-table td { display: block; width: 100%; margin-bottom: 10px; padding: 0; }
+    .about-content { flex-direction: column; text-align: center; }
+    .about-image { margin-bottom: 20px; }
+    .contact-container { flex-direction: column; }
+}
